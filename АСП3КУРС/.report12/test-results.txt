@@ -1,0 +1,67 @@
+PASS: Both API versions return 200
+PASS: V1 returns an array
+PASS: V2 returns items and pagination
+PASS: V2 reports the effective page size
+PASS: Versions describe the same product
+PASS: V2 has structured pricing
+PASS: V2 has structured availability
+PASS: V2 has medication and category blocks
+PASS: Shared GET by ID supports 1.0
+PASS: Shared GET by ID supports 2.0
+PASS: Supported versions are reported in headers
+PASS: Supported versions are reported in headers
+PASS: Missing api-version returns 400
+PASS: Unsupported api-version returns 400
+PASS: V2 pagination matches service normalization
+PASS: Swagger all is generated without conflicts
+PASS: all get /api/products has exactly one required version parameter
+PASS: all get /api/products has correct version choices
+PASS: all post /api/products has exactly one required version parameter
+PASS: all post /api/products has correct version choices
+PASS: all get /api/products/{id} has exactly one required version parameter
+PASS: all get /api/products/{id} has correct version choices
+PASS: all put /api/products/{id} has exactly one required version parameter
+PASS: all put /api/products/{id} has correct version choices
+PASS: all patch /api/products/{id} has exactly one required version parameter
+PASS: all patch /api/products/{id} has correct version choices
+PASS: all delete /api/products/{id} has exactly one required version parameter
+PASS: all delete /api/products/{id} has correct version choices
+PASS: Swagger all documents the V1 response contract
+PASS: all /api/auth/login has no version parameter
+PASS: all /api/auth/register has no version parameter
+PASS: Swagger v1 is generated without conflicts
+PASS: v1 get /api/products has exactly one required version parameter
+PASS: v1 get /api/products has correct version choices
+PASS: v1 post /api/products has exactly one required version parameter
+PASS: v1 post /api/products has correct version choices
+PASS: v1 get /api/products/{id} has exactly one required version parameter
+PASS: v1 get /api/products/{id} has correct version choices
+PASS: v1 put /api/products/{id} has exactly one required version parameter
+PASS: v1 put /api/products/{id} has correct version choices
+PASS: v1 patch /api/products/{id} has exactly one required version parameter
+PASS: v1 patch /api/products/{id} has correct version choices
+PASS: v1 delete /api/products/{id} has exactly one required version parameter
+PASS: v1 delete /api/products/{id} has correct version choices
+PASS: Swagger v1 documents the V1 response contract
+PASS: v1 /api/auth/login has no version parameter
+PASS: v1 /api/auth/register has no version parameter
+PASS: Swagger v2 is generated without conflicts
+PASS: v2 get /api/products has exactly one required version parameter
+PASS: v2 get /api/products has correct version choices
+PASS: v2 post /api/products has exactly one required version parameter
+PASS: v2 post /api/products has correct version choices
+PASS: v2 get /api/products/{id} has exactly one required version parameter
+PASS: v2 get /api/products/{id} has correct version choices
+PASS: v2 put /api/products/{id} has exactly one required version parameter
+PASS: v2 put /api/products/{id} has correct version choices
+PASS: v2 patch /api/products/{id} has exactly one required version parameter
+PASS: v2 patch /api/products/{id} has correct version choices
+PASS: v2 delete /api/products/{id} has exactly one required version parameter
+PASS: v2 delete /api/products/{id} has correct version choices
+PASS: Swagger V2 documents the V2 response contract
+PASS: v2 /api/auth/login has no version parameter
+PASS: v2 /api/auth/register has no version parameter
+PASS: /api/auth/login reaches input validation without a version
+PASS: /api/auth/register reaches input validation without a version
+PASS: Existing categories remain available without a version
+API versioning checks passed.

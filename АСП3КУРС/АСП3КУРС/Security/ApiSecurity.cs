@@ -87,7 +87,8 @@ public static class ApiSecurity
         }
         services.AddCors(options => options.AddDefaultPolicy(policy =>
             policy.WithOrigins(origin).AllowAnyMethod().AllowAnyHeader()
-                .WithExposedHeaders("Retry-After", "X-Total-Count")));
+                .WithExposedHeaders("Retry-After", "X-Total-Count",
+                    "api-supported-versions", "api-deprecated-versions")));
 
         services.AddRateLimiter(options =>
         {

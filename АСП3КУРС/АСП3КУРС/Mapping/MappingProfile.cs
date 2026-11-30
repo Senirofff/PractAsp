@@ -17,6 +17,15 @@ public class MappingProfile : Profile
 
         CreateMap<Product, ProductDto>()
             .ForMember(d => d.Category, o => o.MapFrom(s => s.IdCategoryNavigation));
+        CreateMap<ProductDto, ProductV2Dto>()
+            .ForMember(d => d.Product, o => o.MapFrom(s => new ProductDetailsV2Dto(
+                s.IdProduct, s.Name, new ProductCategoryV2Dto(s.IdCategory,
+                    s.Category == null ? null : s.Category.Name), s.Discription, s.ImageFileName)))
+            .ForMember(d => d.Pricing, o => o.MapFrom(s => new PricingV2Dto(s.Price, "RUB")))
+            .ForMember(d => d.Availability, o => o.MapFrom(s =>
+                new AvailabilityV2Dto(s.StockQuantity > 0, s.StockQuantity)))
+            .ForMember(d => d.Medication, o => o.MapFrom(s => new MedicationV2Dto(
+                s.DosageForm, s.Dosage, s.RequiresPrescription, s.ExpirationDate)));
         CreateMap<CreateProductDto, Product>();
         CreateMap<UpdateProductDto, Product>();
         CreateMap<PatchProductDto, Product>()

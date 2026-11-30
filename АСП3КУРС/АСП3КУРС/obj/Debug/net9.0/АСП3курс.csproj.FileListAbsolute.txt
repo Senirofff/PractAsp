@@ -338,4 +338,8 @@ C:\Users\Denis\Desktop\ycheba\АSP(Осипян)\АСП3КУРС\АСП3КУРС
 C:\Users\Denis\Desktop\ycheba\АSP(Осипян)\АСП3КУРС\АСП3КУРС\bin\Debug\net9.0\spa.proxy.json
 C:\Users\Denis\Desktop\ycheba\АSP(Осипян)\АСП3КУРС\АСП3КУРС\bin\Debug\net9.0\Microsoft.AspNetCore.SpaProxy.dll
 C:\Users\Denis\Desktop\ycheba\АSP(Осипян)\АСП3КУРС\АСП3КУРС\obj\Debug\net9.0\spa.proxy.json
+C:\Users\Denis\Desktop\ycheba\АSP(Осипян)\АСП3КУРС\АСП3КУРС\bin\Debug\net9.0\Asp.Versioning.Abstractions.dll
+C:\Users\Denis\Desktop\ycheba\АSP(Осипян)\АСП3КУРС\АСП3КУРС\bin\Debug\net9.0\Asp.Versioning.Http.dll
+C:\Users\Denis\Desktop\ycheba\АSP(Осипян)\АСП3КУРС\АСП3КУРС\bin\Debug\net9.0\Asp.Versioning.Mvc.dll
+C:\Users\Denis\Desktop\ycheba\АSP(Осипян)\АСП3КУРС\АСП3КУРС\bin\Debug\net9.0\Asp.Versioning.Mvc.ApiExplorer.dll
 C:\Users\Denis\Desktop\ycheba\АSP(Осипян)\АСП3КУРС\АСП3курс\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

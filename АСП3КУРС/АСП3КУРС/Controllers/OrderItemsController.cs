@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using АСП3курс.Security;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +9,7 @@ namespace АСП3курс.Controllers;
 
 [Route("api/orderitems")]
 [ApiController]
+[ApiVersionNeutral]
 [Authorize(Policy = Access.Admin)]
 public class OrderItemsController : ControllerBase
 {

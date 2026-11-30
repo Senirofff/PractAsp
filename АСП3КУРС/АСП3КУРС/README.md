@@ -2,8 +2,81 @@
 
 Проект интернет-аптеки, переведённый на слоистую архитектуру. Доступ к данным
 вынесен в репозитории, бизнес-логика — в сервисы, контроллеры стали «тонкими».
-Преобразование сущностей в DTO и обратно выполняет AutoMapper (ручных методов
-маппинга нет).
+Преобразование сущностей в DTO и обратно выполняет AutoMapper. Для каталога
+товаров поддерживаются версии API 1.0 и 2.0 в одном `ProductsController`.
+
+## Версионирование API товаров
+
+Подключены `Asp.Versioning.Mvc` и `Asp.Versioning.Mvc.ApiExplorer` версии 8.1.0.
+В `Program.cs` настроены `AddApiVersioning().AddMvc().AddApiExplorer()` и
+`QueryStringApiVersionReader("api-version")`. Версия по умолчанию равна 1.0,
+но `AssumeDefaultVersionWhenUnspecified = false` требует явно передавать её.
+`ReportApiVersions = true` добавляет заголовок `api-supported-versions`.
+
+| Метод | Версии | Контракт |
+|---|---|---|
+| `GET /api/products` | 1.0 | Прежний массив `ProductDto`, общее количество в `X-Total-Count` |
+| `GET /api/products` | 2.0 | Объект `items` + `pagination`; у товара вложенные `product`, `pricing`, `availability`, `medication` |
+| `GET /api/products/{id}` | 1.0 и 2.0 | Общая реализация, прежний `ProductDto` |
+| `POST /api/products` | 1.0 и 2.0 | Общая реализация, `201` + `ProductDto`; `Location` сохраняет `api-version` |
+| `PUT`, `PATCH`, `DELETE /api/products/{id}` | 1.0 и 2.0 | Общие реализации, прежние DTO записи и статусы |
+
+Каждый общий метод отмечен двумя `[MapToApiVersion]` и не дублируется.
+Права доступа сохранены: чтение публичное, запись требует `Admin`.
+`AuthController` и остальные контроллеры отмечены `[ApiVersionNeutral]` и
+сохраняют прежние маршруты без обязательной версии.
+
+Примеры запросов:
+
+```http
+GET /api/products?api-version=1.0&page=1&pageSize=1
+GET /api/products?api-version=2.0&page=1&pageSize=1
+GET /api/products/1?api-version=2.0
+GET /api/products
+GET /api/products?api-version=9.0
+```
+
+Первые два запроса возвращают `200` и разные структуры JSON для одних и тех же
+данных. Четвёртый и пятый возвращают `400`: версия не указана или не поддерживается.
+В 2.0 цена представлена как `{ "value": 38, "currency": "RUB" }`, наличие как
+`{ "inStock": false, "quantity": 0 }`, сведения о препарате вынесены в `medication`,
+а категория находится внутри `product`. Пагинация содержит `page`, `pageSize`,
+`totalCount`, `totalPages`; значения страницы и размера нормализуются как в сервисе.
+
+### Выбор версии в Swagger
+
+Откройте `/swagger` в Development. В документе **Все версии** раскройте
+`GET /api/products`, нажмите **Try it out**, выберите **api-version** (1.0 или 2.0)
+и нажмите **Execute**. Выбор добавляет параметр query string к реальному запросу.
+Пользовательский `Swagger/ApiVersionDropdownOperationFilter.cs` создаёт обязательный
+enum-параметр и заменяет существующее описание ApiExplorer без дублирования.
+У нейтральных операций такого параметра нет.
+
+Общий OpenAPI-документ содержит одну операцию на пару HTTP-метод + путь и
+показывает схему ответа 1.0 для списка товаров. Для точной схемы ответа 2.0
+выберите сверху **API 2.0 (точная схема ответа)**; также доступен документ 1.0.
+Документы находятся по `/swagger/all/swagger.json`, `/swagger/v1/swagger.json`,
+`/swagger/v2/swagger.json`.
+
+ApiExplorer повторяет описание общих и нейтральных действий в каждой группе.
+В общий документ включается одно описание каждого такого действия.
+`VersionedActionConflictResolver` разрешает только известную пару
+`ProductsController.GetAll` (1.0) / `GetAllV2` (2.0), `GET api/products`.
+Любой другой конфликт вызывает исключение с перечнем действий, поэтому
+случайные дубликаты маршрутов не скрываются универсальным `First()`.
+
+### Повторная проверка
+
+При работающем API выполните из корня решения в PowerShell 7:
+
+```powershell
+pwsh -File .\scripts\Test-ApiVersioning.ps1 -BaseUrl http://localhost:5057
+```
+
+Проверка читает реальные данные без изменения каталога: сравнивает контракты,
+заголовки, ошибки версии, общий GET по ID, нормализацию пагинации, все три
+Swagger-документа, версии всех CRUD-операций в документации и нейтральность Auth.
+Пустые тела запросов регистрации/входа проверяют валидацию без создания аккаунтов.
 
 ## Слои
 

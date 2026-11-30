@@ -1,4 +1,7 @@
 using AutoMapper;
+using Asp.Versioning;
+using Asp.Versioning.ApiExplorer;
+using АСП3курс.Swagger;
 using Microsoft.EntityFrameworkCore;
 using АСП3курс.Data;
 using АСП3курс.Mapping;
@@ -17,8 +20,24 @@ namespace АСП3курс
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddControllers();
+            builder.Services.AddProblemDetails();
+            builder.Services.AddApiVersioning(options =>
+            {
+                options.DefaultApiVersion = new ApiVersion(1, 0);
+                options.AssumeDefaultVersionWhenUnspecified = false;
+                options.ReportApiVersions = true;
+                options.ApiVersionReader = new QueryStringApiVersionReader("api-version");
+            })
+                .AddMvc()
+                .AddApiExplorer(options =>
+                {
+                    options.GroupNameFormat = "'v'VVV";
+                    options.SubstituteApiVersionInUrl = false;
+                });
             builder.Services.AddEndpointsApiExplorer();
             builder.AddApiSecurity();
+            builder.Services.AddTransient<Microsoft.Extensions.Options.IConfigureOptions<
+                Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions>, ConfigureSwaggerOptions>();
 
             builder.Services.AddDbContext<OnlinePharmacyP824Context>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -64,7 +83,14 @@ namespace АСП3курс
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
-                app.UseSwaggerUI();
+                app.UseSwaggerUI(options =>
+                {
+                    options.SwaggerEndpoint("./all/swagger.json", "Все версии (выбор api-version)");
+                    var provider = app.Services.GetRequiredService<IApiVersionDescriptionProvider>();
+                    foreach (var version in provider.ApiVersionDescriptions)
+                        options.SwaggerEndpoint($"./{version.GroupName}/swagger.json",
+                            $"API {version.ApiVersion} (точная схема ответа)");
+                });
             }
 
             app.UseMiddleware<ExceptionHandlingMiddleware>();
